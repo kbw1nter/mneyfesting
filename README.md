@@ -52,7 +52,7 @@ A minimal, frameless desktop widget built with Electron for macOS. Designed with
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/mneyfesting.git
+   git clone https://github.com/kbw1nter/mneyfesting.git
    cd mneyfesting
    ```
 
@@ -87,7 +87,3 @@ mneyfesting/
 ```
 
 ---
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
