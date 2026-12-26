@@ -2,6 +2,8 @@
 
 A minimal, frameless desktop widget built with Electron for macOS. Designed with a deep-purple glassmorphism aesthetic, subtle animal-print background, and persistent local storage.
 
+![Mneyfest view](screenshots/start.jpg)
+
 ---
 
 ## Preview
