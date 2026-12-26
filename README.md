@@ -8,7 +8,7 @@ A minimal, frameless desktop widget built with Electron for macOS. Designed with
 
 | Tasks | Pomodoro | Notes |
 | :---: | :---: | :---: |
-| ![Tasks view](screenshots/tasks.png) | ![Pomodoro view](screenshots/pomodoro.png) | ![Notes view](screenshots/notes.png) |
+| ![Tasks view](screenshots/tasks.jpg) | ![Pomodoro view](screenshots/pomodoro.jpg) | ![Notes view](screenshots/notes.jpg) |
 
 ---
 
