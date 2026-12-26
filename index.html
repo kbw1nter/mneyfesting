@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mneyfesting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="window-container">
+    <!-- Barra superior estilo Browser -->
+    <div class="tabs-bar">
+      <div class="tabs-group">
+        <button class="tab active" id="tabBtnTasks" onclick="switchTab('tasks')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m9 12 2 2 4-4"/></svg>
+          Tasks
+        </button>
+        <button class="tab" id="tabBtnPomodoro" onclick="switchTab('pomodoro')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          Pomodoro
+        </button>
+        <button class="tab" id="tabBtnNotes" onclick="switchTab('notes')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Notes
+        </button>
+      </div>
+      <div class="window-dots">
+        <button class="dot-btn" onclick="minimizeApp()" title="Minimizar"></button>
+        <button class="dot-btn pink" onclick="closeApp()" title="Fechar"></button>
+      </div>
+    </div>
+
+    <!-- Área Central (Fundo Animal Print) -->
+    <div class="main-area">
+      <!-- ==================== ABA 1: TASKS (LISTA) ==================== -->
+      <div id="view-tasks" class="view active">
+        <div class="tasks-header">
+          <div>
+            <h1 class="fancy-title">My tasks</h1>
+            <p class="subtitle">Focus on what matters today.</p>
+          </div>
+          <button class="add-square-btn" onclick="openNewTaskView()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="glass-card tasks-list-card">
+          <ul id="taskList"></ul>
+          <p id="emptyState" class="empty-state">Add a new task</p>
+        </div>
+      </div>
+
+      <!-- ==================== ABA 1.1: TASKS (NOVA TAREFA) ==================== -->
+      <div id="view-new-task" class="view">
+        <div class="tasks-header">
+          <div>
+            <h1 class="fancy-title">New task</h1>
+            <p class="subtitle">Add something to your list for today.</p>
+          </div>
+        </div>
+
+        <div class="glass-card new-task-card">
+          <label for="taskInput" class="input-label">Task name</label>
+          <input type="text" id="taskInput" placeholder="Organize my desk" spellcheck="false" />
+          <div class="new-task-actions">
+            <button class="btn-secondary" onclick="closeNewTaskView()">Cancel</button>
+            <button class="btn-pink" onclick="addTask()">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== ABA 2: POMODORO ==================== -->
+      <div id="view-pomodoro" class="view">
+        <div class="pomodoro-container">
+          <div class="status-pill">
+            <span class="sparkle">✧</span>
+            <span id="pomoStatusText">FOCUS TIME</span>
+          </div>
+
+          <div id="timerDisplay" class="timer-display">25:00</div>
+
+          <!-- Controles quando está PARADO (Inicial) -->
+          <div id="pomoIdleControls" class="pomo-controls-group">
+            <button class="btn-pink btn-large" onclick="startFocus()">Start focus</button>
+
+            <div class="pause-selector-pill">
+              <span class="pause-label">Break</span>
+              <button id="opt5" class="pause-opt active" onclick="selectBreak(5)">5 min</button>
+              <button id="opt10" class="pause-opt" onclick="selectBreak(10)">10 min</button>
+            </div>
+
+            <p class="pomo-footer-hint">After the focus period, the break will start automatically.</p>
+          </div>
+
+          <!-- Controles quando está RODANDO (Foco ou Pausa) -->
+          <div id="pomoActiveControls" class="pomo-controls-group hidden">
+            <div class="active-btns-row">
+              <button id="pomoPauseBtn" class="btn-icon-square" onclick="togglePause()" title="Pause">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              </button>
+              <button id="pomoActionBtn" class="btn-pink btn-icon-pink" onclick="toggleFocusOrBreak()" title="End focus">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+              </button>
+              <button class="btn-icon-square" onclick="resetPomodoro()" title="Reset">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+            </div>
+
+            <div id="pomoMessageBox" class="glass-card message-card">The break starts after the focus period.</div>
+            <p id="pomoSubHint" class="pomo-footer-hint">Keep the focus until the end of the cycle.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== ABA 3: NOTAS (LISTA) ==================== -->
+      <div id="view-notes" class="view">
+        <div class="tasks-header">
+          <div>
+            <h1 class="fancy-title">My Notes</h1>
+            <p class="subtitle">Store your ideas and annotations.</p>
+          </div>
+          <button class="add-square-btn" onclick="openNewNoteView()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="glass-card tasks-list-card">
+          <div id="notesList"></div>
+          <p id="notesEmptyState" class="empty-state">Add a new note</p>
+        </div>
+      </div>
+
+      <!-- ==================== ABA 3.1: NOTAS (NOVA / EDITAR) ==================== -->
+      <div id="view-new-note" class="view">
+        <div class="tasks-header">
+          <div>
+            <h1 class="fancy-title" id="noteViewTitle">New note</h1>
+            <p class="subtitle">Give it a title and write your annotations.</p>
+          </div>
+        </div>
+
+        <div class="glass-card note-editor-card">
+          <label for="noteTitleInput" class="input-label">Title</label>
+          <input type="text" id="noteTitleInput" class="note-title-input" placeholder="Ideas for the week" spellcheck="false" />
+
+          <div class="note-toolbar">
+            <button type="button" class="toolbar-btn" onmousedown="formatNote(event, 'bold')" title="Bold"><b>B</b></button>
+            <button type="button" class="toolbar-btn" onmousedown="formatNote(event, 'italic')" title="Italic"><i>I</i></button>
+            <button type="button" class="toolbar-btn" onmousedown="formatNote(event, 'underline')" title="Underline"><u>U</u></button>
+            <button type="button" class="toolbar-btn" onmousedown="formatNote(event, 'strikeThrough')" title="Strike Through"><s>S</s></button>
+            <span class="toolbar-divider"></span>
+            <button type="button" class="toolbar-btn" onmousedown="formatNote(event, 'insertUnorderedList')" title="Lista">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="18" r="1"/></svg>
+            </button>
+          </div>
+
+          <div id="noteContentInput" class="note-content-input" contenteditable="true" spellcheck="false" data-placeholder="Separate references and sketch next steps."></div>
+        </div>
+
+        <div class="new-task-actions note-editor-actions">
+          <button class="btn-secondary" onclick="closeNoteView()">Cancel</button>
+          <button class="btn-pink" onclick="saveNote()">Save</button>
+        </div>
+      </div>
+    </div> <!-- FIM DA main-area -->
+
+    <!-- Rodapé -->
+    <div class="footer-bar">
+      <div class="footer-left">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>
+        MNEYFESTING
+      </div>
+      <div class="footer-right" id="footerRightText">
+        TASK LIST
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

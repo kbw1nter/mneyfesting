@@ -1,0 +1,18 @@
+{
+  "name": "mneyfesting",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^28.3.3"
+  },
+  "allowScripts": {
+    "electron@28.3.3": true
+  }
+}
