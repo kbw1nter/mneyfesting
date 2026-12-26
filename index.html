@@ -1,13 +1,22 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <title>Mneyfesting</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="window-container">
+    <!-- Tela Inicial (Splash Screen) -->
+    <div id="startScreen" class="start-screen">
+      <h1 class="start-title">Mneyfesting</h1>
+      <div class="start-actions">
+        <button class="btn-pink start-btn" onclick="startApp()">Start</button>
+        <button class="btn-secondary start-btn" onclick="closeApp()">Quit</button>
+      </div>
+    </div>
+
     <!-- Barra superior estilo Browser -->
     <div class="tabs-bar">
       <div class="tabs-group">
@@ -25,8 +34,8 @@
         </button>
       </div>
       <div class="window-dots">
-        <button class="dot-btn" onclick="minimizeApp()" title="Minimizar"></button>
-        <button class="dot-btn pink" onclick="closeApp()" title="Fechar"></button>
+        <button class="dot-btn" onclick="minimizeApp()" title="Minimize"></button>
+        <button class="dot-btn pink" onclick="closeApp()" title="Close"></button>
       </div>
     </div>
 
@@ -155,7 +164,7 @@
             <button type="button" class="toolbar-btn" onmousedown="formatNote(event, 'underline')" title="Underline"><u>U</u></button>
             <button type="button" class="toolbar-btn" onmousedown="formatNote(event, 'strikeThrough')" title="Strike Through"><s>S</s></button>
             <span class="toolbar-divider"></span>
-            <button type="button" class="toolbar-btn" onmousedown="formatNote(event, 'insertUnorderedList')" title="Lista">
+            <button type="button" class="toolbar-btn" onmousedown="formatNote(event, 'insertUnorderedList')" title="List">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="18" r="1"/></svg>
             </button>
           </div>

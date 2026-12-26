@@ -468,3 +468,10 @@ function saveNote() {
 }
 
 loadNotes();
+
+function startApp() {
+  const startScreen = document.getElementById('startScreen');
+  if (startScreen) {
+    startScreen.classList.add('hidden');
+  }
+}

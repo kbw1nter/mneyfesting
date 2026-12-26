@@ -721,3 +721,77 @@ body {
   background: rgba(248, 180, 220, 0.16);
   border-color: rgba(248, 180, 220, 0.35);
 }
+
+/* ==================== TELA INICIAL (START SCREEN) ==================== */
+.window-container {
+  position: relative;
+}
+
+.start-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 21px;
+  background-image: linear-gradient(rgba(22, 10, 22, 0.55), rgba(22, 10, 22, 0.65)), url('fundo.jpg');
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  -webkit-app-region: drag; /* Permite arrastar a janela pela tela inicial */
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.start-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.start-title {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-size: 46px;
+  font-weight: 500;
+  font-style: normal;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  margin: 0;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  line-height: 1;
+}
+
+.start-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  -webkit-app-region: no-drag; /* Mantém os botões clicáveis */
+}
+
+.start-btn {
+  min-width: 96px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.start-btn:hover {
+  filter: brightness(1.06);
+}
+
+.start-btn.btn-pink {
+  background: #f8b8dc;
+  color: #241624;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.start-btn.btn-secondary {
+  background: #3d283d;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.16);
+}
