@@ -18,13 +18,13 @@ It features an elegant welcome start screen and three integrated tabs: **Tasks**
 
 | Start Screen | Tasks View |
 | :---: | :---: |
-| <img src="assets/start.jpg" alt="Mneyfesting Start" width="320" /> | <img src="assets/tasks.jpg" alt="Mneyfesting Tasks" width="320" /> |
+| <img src="assets/start.jpg" alt="Mneyfesting Start" width="320" /> | <img src="assets/Tasks.jpg" alt="Mneyfesting Tasks" width="320" /> |
 
 <p align="center"><strong>pomodoro timer & rich notes</strong></p>
 
 | Pomodoro Timer | Notes Editor |
 | :---: | :---: |
-| <img src="assets/pomodoro.jpg" alt="Mneyfesting Pomodoro" width="320" /> | <img src="assets/notes.jpg" alt="Mneyfesting Notes" width="320" /> |
+| <img src="assets/Pomodoro.jpg" alt="Mneyfesting Pomodoro" width="320" /> | <img src="assets/Notes.jpg" alt="Mneyfesting Notes" width="320" /> |
 
 ### ⊹ features ..
 
