@@ -1,91 +1,69 @@
-# Mneyfesting
+<p align="center">
+  <img src="assets/banner.jpg" alt="Mneyfesting" width="100%" />
+</p>
 
-A minimal, frameless desktop widget built with Electron for macOS. Designed with a deep-purple glassmorphism aesthetic, subtle animal-print background, and persistent local storage.
+<p align="center">
+  •. °. • A minimal, frameless productivity widget built for macOS •. °. •
+</p>
 
-![Mneyfest view](screenshots/start.jpg)
+### ⊹ overview ..
 
----
+**Mneyfesting** is a minimal, always-on-top macOS desktop widget built with Electron. Designed with a deep-purple glassmorphism aesthetic and a subtle animal-print backdrop, it brings essential productivity tools together into a compact 390×390px frameless window.
 
-## Preview
+It features an elegant welcome start screen and three integrated tabs: **Tasks** with inline editing, a dedicated **Pomodoro Timer** with customizable break cycles, and rich-text **Notes** with a formatting toolbar.
 
-| Tasks | Pomodoro | Notes |
-| :---: | :---: | :---: |
-| ![Tasks view](screenshots/tasks.jpg) | ![Pomodoro view](screenshots/pomodoro.jpg) | ![Notes view](screenshots/notes.jpg) |
+### ⊹ preview ..
 
----
+<p align="center"><strong>start screen & tasks</strong></p>
 
-## Features
+| Start Screen | Tasks View |
+| :---: | :---: |
+| <img src="assets/start.jpg" alt="Mneyfesting Start" width="320" /> | <img src="assets/tasks.jpg" alt="Mneyfesting Tasks" width="320" /> |
 
-- **Tasks**
-  - Create, complete, edit inline (with save confirmation), and delete tasks.
-  - Dynamic card height that adapts to the number of items.
-  - Empty-state prompt when no tasks are listed.
-  - Automatic persistence via `localStorage`.
+<p align="center"><strong>pomodoro timer & rich notes</strong></p>
 
-- **Pomodoro Timer**
-  - 25-minute focus sessions with selectable 5- or 10-minute breaks.
-  - Minimalist SVG controls for pause/resume, stop/switch cycle, and reset.
-  - Fixed-height layout to prevent UI shifting between states.
-  - Automatic transition from focus to break.
+| Pomodoro Timer | Notes Editor |
+| :---: | :---: |
+| <img src="assets/pomodoro.jpg" alt="Mneyfesting Pomodoro" width="320" /> | <img src="assets/notes.jpg" alt="Mneyfesting Notes" width="320" /> |
 
-- **Notes**
-  - Create, edit, and delete notes with a clean preview list.
-  - Built-in rich-text formatting toolbar (bold, italic, underline, strikethrough, and bullet lists).
-  - Scrollable editor area designed to fit inside the fixed widget window.
-  - Automatic persistence via `localStorage`.
+### ⊹ features ..
 
-- **Window Design**
-  - Fixed 390x390px frameless, always-on-top window.
-  - Custom macOS-style minimize and close controls.
-  - Browser-style tab navigation with draggable top bar.
+- **Start Screen** — Elegant welcome gateway with a fast app launch and instant exit controls.
+- **Tasks** — Add, complete, inline-edit with checkmark confirmation, and delete tasks with dynamic scrollable list sizing.
+- **Pomodoro Timer** — Dedicated 25-minute focus cycles with quick-toggle 5- or 10-minute break selectors, progress indicator, and controls.
+- **Rich Notes** — Full-featured editor with formatting toolbar (bold, italic, underline, strikethrough, and bullet lists) and a scrollable canvas.
+- **Persistent Storage** — Instant automatic saving of tasks, notes, and session state via `localStorage`.
+- **macOS Widget Design** — Fixed 390×390px frameless viewport, custom macOS control dots, and integrated title-bar window dragging.
 
----
+### ⊹ getting started ..
 
-## Tech Stack
+**Prerequisites**
+- [Node.js](https://nodejs.org/) (LTS version recommended)
+- npm
 
-- **Electron**
-- **HTML5 / CSS3**
-- **Vanilla JavaScript**
-- **localStorage** for data persistence
+```bash
+# Clone the repository
+git clone [https://github.com/kbw1nter/mneyfesting.git](https://github.com/kbw1nter/mneyfesting.git)
 
----
+# Enter the project directory
+cd mneyfesting
 
-## Getting Started
+# Install dependencies
+npm install
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/kbw1nter/mneyfesting.git
-   cd mneyfesting
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Run the application:
-   ```bash
-   npm start
-   ```
-
----
-
-## Project Structure
-
-```text
-mneyfesting/
-├── screenshots/
-│   ├── tasks.png
-│   ├── pomodoro.png
-│   └── notes.png
-├── fundo.jpg
-├── icon.png
-├── index.html
-├── main.js
-├── package.json
-├── script.js
-├── style.css
-└── README.md
+# Start the application
+npm start
 ```
 
----
+### ⊹ tech stack ..
+
+<p>
+  <img src="https://img.shields.io/badge/Electron-2B1B2B?style=flat&logo=electron&logoColor=F8B4DC" alt="Electron" />
+  <img src="https://img.shields.io/badge/JavaScript-3D283D?style=flat&logo=javascript&logoColor=F8B4DC" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/HTML5-2B1B2B?style=flat&logo=html5&logoColor=F8B4DC" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-3D283D?style=flat&logo=css3&logoColor=F8B4DC" alt="CSS3" />
+</p>
+
+### ⊹ license ..
+
+This project is open source and available under the [MIT License](LICENSE).
